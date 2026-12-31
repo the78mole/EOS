@@ -1,0 +1,20 @@
+# Settings for the reviews of this repository by ClawDigger.
+# The service only reads them from the target branch. What is missing here follows the installation.
+# All settings: https://github.com/the78mole/ClawDiggerTunnelVision/blob/main/clawdigger/clawdigger_default.yml
+
+# Added to the generated files that ClawDigger always leaves out, such as uv.lock.
+ignore:
+  - openapi.json                              # written by "make gen-docs"
+  - "docs/_generated/**"                      # written by "make gen-docs"
+  - "docs/_static/*-excalidraw.json"          # drawings
+  - "tests/testdata/**"                       # recorded answers of providers and expected results
+  - "src/akkudoktoreos/data/*.csv"            # tables of modules and inverters, the profiles stay in the review
+  - scripts/test_durations.json               # measured times
+  - "ai/skills/engineering/**"                # copied by scripts/update_mattpocock_skills.py
+
+# Remarks never block. Left out are principles that would mostly object to the design of EOS: mixins
+# (FCOI, ISP, DIP), chains such as config.weather.weatherimport (LOD, TDA), code for Numba (BOO),
+# and long numeric functions (IOSP, OCP).
+clean_code:
+  enabled: true
+  principles: [DRY, KISS, RCA, SLA, SRP, SOC, SCC, LSP, POLA, IHP, IRD, YAGNI, COMP]
